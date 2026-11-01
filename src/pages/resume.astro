@@ -1,19 +1,112 @@
 ---
-import Hero from '../components/Hero.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const DRIVE_FILE_ID = '12VTkpu6KAlWbhWvUJ9abJKWsCcDgFT2Z';
+const previewUrl = `https://drive.google.com/file/d/${DRIVE_FILE_ID}/preview`;
+const fullViewUrl = `https://drive.google.com/file/d/${DRIVE_FILE_ID}/view`;
+const downloadUrl = `https://drive.google.com/uc?export=download&id=${DRIVE_FILE_ID}`;
 ---
 
-<style>
-	.center{
-		text-align: center;
-	}
-</style>
+<BaseLayout title="Resume | Lawson Lay" description="Curriculum Vitae and Resume of Lawson Lay">
+	<div class="stack gap-6">
+		<main class="wrapper stack gap-6">
+			<header class="folio-sheet resume-header">
+				<div class="resume-title-group">
+					<span class="folio-kicker">Folio III &mdash; Curriculum Vitae</span>
+					<h1>Resume</h1>
+					<p class="folio-lead">
+						Academic background, software engineering projects, technical skills, and certifications.
+					</p>
+				</div>
 
-<BaseLayout title="Resume | Lawson Lay" description="Lawson Lay's Resume">
-    <div class="center">
-			<iframe src="https://drive.google.com/file/d/12VTkpu6KAlWbhWvUJ9abJKWsCcDgFT2Z/preview" width="70%" height="1000" allow="autoplay"></iframe>
+				<div class="resume-actions">
+					<a
+						class="archive-btn"
+						href={fullViewUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Open Full View &#8599;
+					</a>
+					<a
+						class="archive-btn archive-btn-subtle"
+						href={downloadUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Download PDF &darr;
+					</a>
+				</div>
+			</header>
+
+			<section class="folio-sheet viewer-sheet" aria-label="Embedded resume document">
+				<div class="iframe-frame">
+					<iframe
+						title="Lawson Lay Resume PDF"
+						src={previewUrl}
+						loading="lazy"
+						allow="autoplay"
+					></iframe>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
 	</div>
-	<ContactCTA />
 </BaseLayout>
 
+<style>
+	.resume-header {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+
+	.resume-title-group h1 {
+		margin-bottom: 0.5rem;
+	}
+
+	.resume-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		flex-shrink: 0;
+	}
+
+	.viewer-sheet {
+		padding: 0.65rem;
+	}
+
+	.iframe-frame {
+		width: 100%;
+		border: 1px solid var(--rule-light);
+		background-color: var(--bg-subtle);
+	}
+
+	.iframe-frame iframe {
+		display: block;
+		width: 100%;
+		height: 75vh;
+		min-height: 540px;
+		border: 0;
+	}
+
+	@media (min-width: 48em) {
+		.resume-header {
+			flex-direction: row;
+			align-items: flex-end;
+		}
+
+		.viewer-sheet {
+			padding: 1rem;
+		}
+
+		.iframe-frame iframe {
+			height: min(84vh, 1060px);
+			min-height: 760px;
+		}
+	}
+</style>

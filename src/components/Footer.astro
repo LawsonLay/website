@@ -1,78 +1,73 @@
 ---
-import Icon from './Icon.astro';
-
 const currentYear = new Date().getFullYear();
 ---
 
-<footer>
-	<div class="group">
-		<p>
-			&copy; {currentYear} Lawson Lay | Designed & Developed in Dallas, Texas with <a href="https://astro.build/">Astro</a>
-			<Icon icon="rocket-launch" size="1.2em" />
-		</p>
+<footer class="archive-footer">
+	<div class="wrapper">
+		<div class="footer-bar">
+			<p class="copyright">
+				&copy; {currentYear} Lawson Lay &middot; Dallas, Texas
+			</p>
+			<ul class="footer-links">
+				<li><a href="/">Entrance</a></li>
+				<li><a href="https://github.com/LawsonLay" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+				<li><a href="https://www.linkedin.com/in/lawsonlay/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+				<li><a href="mailto:lawsonlay@outlook.com">Email</a></li>
+			</ul>
+		</div>
 	</div>
-	<p class="socials">
-		<a href="https://github.com/LawsonLay"> GitHub</a>
-		<a href="https://www.linkedin.com/in/lawsonlay/"> LinkedIn</a>
-		<a href="/resume/"> Resume</a>
-	</p>
 </footer>
+
 <style>
-	footer {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
+	.archive-footer {
 		margin-top: auto;
-		padding: 3rem 2rem 3rem;
-		text-align: center;
-		color: var(--gray-400);
-		font-size: var(--text-sm);
+		padding: 2rem 0 2.25rem;
 	}
 
-	footer a {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	footer a:hover,
-	footer a:focus {
-		text-decoration-color: currentColor;
-	}
-
-	.group {
+	.footer-bar {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		padding: 0.9rem 1.35rem;
+		background-color: #ffffff;
+		border: 1px solid var(--rule-light);
+		font-size: 0.8125rem;
+		color: var(--ink-muted);
 	}
 
-	.socials {
+	.copyright {
+		letter-spacing: 0.03em;
+	}
+
+	.footer-links {
 		display: flex;
-		justify-content: center;
-		gap: 1rem;
 		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+		list-style: none;
+		padding: 0;
+		margin: 0;
 	}
 
-	@media (min-width: 50em) {
-		footer {
+	.footer-links a {
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.13em;
+		text-decoration: none;
+		color: var(--ink-muted);
+	}
+
+	.footer-links a:hover,
+	.footer-links a:focus-visible {
+		color: var(--ink-hover);
+	}
+
+	@media (min-width: 48em) {
+		.footer-bar {
 			flex-direction: row;
-			justify-content: space-between;
-			padding: 2.5rem 5rem;
-		}
-
-		.group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		.socials {
-			justify-content: flex-end;
-		}
-
-		.center{
-			text-align: center;
+			align-items: center;
+			padding: 1rem 1.75rem;
 		}
 	}
 </style>

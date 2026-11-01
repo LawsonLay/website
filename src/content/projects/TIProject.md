@@ -1,7 +1,9 @@
 ---
 title: TI Wi-SUN FAN DHCPv6 for IoT Networks
 publishDate: 2025-05-16 00:00:00
-img: /assets/stock-3.jpg
+img: /assets/ti-demo.webp
+img_width: 1280
+img_height: 960
 img_alt: A picture of us testing the real-time demo. There is an RC car positioned to run over sensors on a minature city track.
 description: |
   We developed an IoT dashboard for Texas Instrument's Wi-SUN Tech.
@@ -18,8 +20,7 @@ In the Spring 2025 semester, we created a minature smart city to simulate an app
 
 This project implements an adaptable and scalable DHCP service for Wi-SUN Field Area Networks (FAN), designed for smart city loT applications. Using BeaglePlay® as a host device and Texas Instruments' LP-CC1352P7-1 evaluation boards as router nodes, we integrate a Kea DHCPv6 server and Stork dashboard to manage IPv6 address allocation.
 
-![The IoT dashboard UI for devices](/assets/ti-web-app_devices.png)
-![The IoT dashboard UI for routines](/assets/ti-web-app_routines.png)
+<img src="/assets/ti-web-app_devices.webp" alt="The IoT dashboard UI for devices" width="1200" height="944" loading="lazy" decoding="async" />
+<img src="/assets/ti-web-app_routines.webp" alt="The IoT dashboard UI for routines" width="1200" height="944" loading="lazy" decoding="async" />
 
-
-![The senior project poster](/assets/poster.png)
+<img src="/assets/poster.webp" alt="The senior project poster" width="1240" height="1736" loading="lazy" decoding="async" />

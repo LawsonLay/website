@@ -1,49 +1,121 @@
 ---
 import ContactCTA from '../components/ContactCTA.astro';
-import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const skillGroups = [
+	{
+		category: 'Systems & Architecture',
+		items: [
+			'System Design',
+			'Object-Oriented Design',
+			'Data-Oriented Design (ECS / DOTS)',
+			'Computer Networking',
+			'Embedded Systems',
+			'Databases',
+		],
+	},
+	{
+		category: 'Languages & Frameworks',
+		items: [
+			'Java',
+			'C / C++',
+			'C#',
+			'Python',
+			'HTML / CSS / JavaScript',
+			'React.js',
+			'SvelteKit',
+		],
+	},
+	{
+		category: 'Platforms & Cloud',
+		items: [
+			'Linux',
+			'macOS',
+			'Windows',
+			'AWS',
+			'Firebase',
+			'SQL / SQLite',
+		],
+	},
+];
 ---
 
-<BaseLayout title="About | Lawson Lay" description="About Lawson Lay">
-	<div class="stack gap-20">
-		<main class="wrapper about">
-			<Hero
-				title="About"
-				tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-			>
-			<div class="center">
-				<img
-					alt="A picture of Lawson Lay"
-					width="240"
-					height="310"
-					src="/assets/portrait2.jpg"
-				/>
-			</div>
-			</Hero>
+<BaseLayout title="About | Lawson Lay" description="About Lawson Lay — Software Developer in Dallas, Texas">
+	<div class="stack gap-6">
+		<main class="wrapper stack gap-6">
+			<section class="folio-sheet intro-sheet">
+				<div class="intro-grid">
+					<div class="intro-copy">
+						<span class="folio-kicker">Folio I &mdash; Biography</span>
+						<h1>Lawson Lay</h1>
+						<p class="role-line">Software Developer &middot; Dallas, Texas</p>
 
-			<section>
-				
-				<h2 class="section-title">Background</h2>
-				<div class="content">
-					<p>
-						I graduated from the University of Texas at Dallas on May 2025 with a Bachelor's Degree of Computer Science. 
-						From UTD, I lead and worked in many academic and research projects.
-						I am currently located in the Dallas, Texas area. 
-						Although, I am always open to remote work or relocation. 
-						Otherwise, my hobbies include learning about new technology on YouTube or anywhere.
-					</p>
+						<div class="bio-prose">
+							<p>
+								I graduated from the University of Texas at Dallas in May 2025 with a Bachelor of Science in Computer Science. During my time at UTD, I led and collaborated on numerous academic, systems, and ACM research projects spanning embedded IoT networks, data-oriented simulation, full-stack web engineering, and neural radiance fields.
+							</p>
+							<p>
+								I am currently based in the Dallas, Texas area and am always open to remote roles or relocation. Outside of engineering work, I enjoy exploring emerging computing technologies, systems architecture, and technical deep-dives.
+							</p>
+						</div>
+
+						<div class="quick-links">
+							<a class="archive-btn" href="/resume">View Resume &rarr;</a>
+							<a class="archive-btn archive-btn-subtle" href="https://github.com/LawsonLay" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+							<a class="archive-btn archive-btn-subtle" href="https://www.linkedin.com/in/lawsonlay/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+						</div>
+					</div>
+
+					<figure class="portrait-column archive-media-trigger">
+						<div class="portrait-frame">
+							<img
+								class="archive-media"
+								alt="Portrait of Lawson Lay"
+								width="460"
+								height="460"
+								src="/assets/portrait2.webp"
+								fetchpriority="high"
+								decoding="async"
+							/>
+						</div>
+						<figcaption>Fig. 01 &mdash; Dallas, TX</figcaption>
+					</figure>
 				</div>
 			</section>
-			<section>
-				<h2 class="section-title">Education</h2>
-				<div class="content">
-					<p>BS Computer Science from the University of Texas at Dallas in May 2025</p>
+
+			<section class="folio-sheet ledger-sheet" aria-labelledby="education-heading">
+				<div class="ledger-row">
+					<div class="ledger-label">
+						<span class="folio-kicker">01 &middot; Academic Record</span>
+						<h2 id="education-heading">Education</h2>
+					</div>
+					<div class="ledger-detail">
+						<div class="degree-header">
+							<h3>Bachelor of Science in Computer Science</h3>
+							<span class="degree-date">May 2025</span>
+						</div>
+						<p class="institution">The University of Texas at Dallas &mdash; Richardson, Texas</p>
+					</div>
 				</div>
 			</section>
-			<section>
-				<h2 class="section-title">Skills</h2>
-				<div class="content">
-						System Design, Object-Oriented Design, Data-Oriented Design, Computer Networking, Databases, Embedded Systems, Java, C/C++, C#, Python, HTML/CSS/JS, SvelteKit, React.js, Windows, MacOS, Linux, AWS, Firebase
+
+			<section class="folio-sheet ledger-sheet" aria-labelledby="skills-heading">
+				<div class="ledger-header">
+					<span class="folio-kicker">02 &middot; Technical Index</span>
+					<h2 id="skills-heading">Skills &amp; Disciplines</h2>
+				</div>
+
+				<div class="skills-grid">
+					{
+						skillGroups.map((group) => (
+							<div class="skill-column">
+								<h3 class="skill-heading">{group.category}</h3>
+								<ul class="skill-list">
+									{group.items.map((item) => <li>{item}</li>)}
+								</ul>
+							</div>
+						))
+					}
 				</div>
 			</section>
 		</main>
@@ -53,63 +125,144 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <style>
-	.about {
+	.intro-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+		align-items: start;
+	}
+
+	.role-line {
+		font-size: 1.125rem;
+		color: var(--ink-muted);
+		margin-top: 0.4rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.bio-prose {
 		display: flex;
 		flex-direction: column;
-		gap: 3.5rem;
+		gap: 1rem;
+		max-width: 58ch;
 	}
 
-	img {
-		margin-top: 1.5rem;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
+	.bio-prose p {
+		color: var(--ink-body);
+		line-height: 1.72;
 	}
 
-	section {
+	.quick-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: 1.75rem;
+	}
+
+	.portrait-column {
+		max-width: 17.5rem;
+	}
+
+	.portrait-frame {
+		border: 1px solid var(--rule-light);
+		padding: 0.45rem;
+		background-color: #ffffff;
+	}
+
+	.portrait-frame img {
+		width: 100%;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+	}
+
+	.portrait-column figcaption {
+		margin-top: 0.5rem;
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--ink-muted);
+	}
+
+	.ledger-row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.25rem;
+	}
+
+	.degree-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		margin-bottom: 0.35rem;
+	}
+
+	.degree-header h3 {
+		font-size: 1.25rem;
+	}
+
+	.degree-date {
+		font-size: 0.8125rem;
+		text-transform: uppercase;
+		letter-spacing: 0.13em;
+		color: var(--ink-muted);
+	}
+
+	.institution {
+		color: var(--ink-muted);
+	}
+
+	.ledger-header {
+		margin-bottom: 1.5rem;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--rule-light);
+	}
+
+	.skills-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1.75rem;
+	}
+
+	.skill-heading {
+		font-size: 0.875rem;
+		text-transform: uppercase;
+		letter-spacing: 0.13em;
+		color: var(--ink-primary);
+		margin-bottom: 0.75rem;
+		padding-bottom: 0.4rem;
+		border-bottom: 1px solid var(--rule-light);
+	}
+
+	.skill-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
-		color: var(--gray-200);
+		gap: 0.4rem;
 	}
 
-	.section-title {
-		grid-column-start: 1;
-		font-size: var(--text-xl);
-		color: var(--gray-0);
+	.skill-list li {
+		font-size: 1rem;
+		color: var(--ink-body);
 	}
 
-	.content {
-		grid-column: 2 / 4;
-	}
-
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
-	}
-
-	@media (min-width: 50em) {
-		.about {
-			display: grid;
-			grid-template-columns: 1fr 60% 1fr;
+	@media (min-width: 48em) {
+		.intro-grid {
+			grid-template-columns: minmax(0, 1fr) 15.5rem;
+			gap: 3rem;
 		}
 
-		.about > :global(:first-child) {
-			grid-column-start: 2;
+		.ledger-row {
+			grid-template-columns: 14rem minmax(0, 1fr);
+			gap: 2.5rem;
+			align-items: baseline;
 		}
 
-		section {
-			display: contents;
-			font-size: var(--text-lg);
+		.skills-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 2.25rem;
 		}
-	}
-
-	.center{
-		text-align: center;
 	}
 </style>

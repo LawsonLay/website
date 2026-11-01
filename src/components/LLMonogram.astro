@@ -1,0 +1,71 @@
+---
+interface Props {
+	id?: string;
+	size?: string;
+	class?: string;
+	ariaHidden?: boolean;
+}
+
+const {
+	id,
+	size = '36px',
+	class: className = '',
+	ariaHidden = false,
+} = Astro.props;
+---
+
+<span
+	id={id}
+	class:list={['ll-monogram', className]}
+	style={`--ll-size: ${size};`}
+	role={ariaHidden ? undefined : 'img'}
+	aria-label={ariaHidden ? undefined : 'LL'}
+	aria-hidden={ariaHidden ? 'true' : undefined}
+>
+	<span class="ll-glyphs">
+		<span class="ll-outer" aria-hidden="true">L</span>
+		<span class="ll-inner" aria-hidden="true">L</span>
+	</span>
+</span>
+
+<style>
+	.ll-monogram {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		user-select: none;
+		-webkit-user-select: none;
+		font-family: 'Times New Roman', Times, serif;
+		color: #090909;
+	}
+
+	.ll-glyphs {
+		position: relative;
+		display: inline-block;
+		font-family: 'Times New Roman', Times, serif;
+		line-height: 0.78;
+		filter:
+			drop-shadow(0 0 2px #ffffff)
+			drop-shadow(0 0 3px rgba(255, 255, 255, 0.95));
+	}
+
+	.ll-outer {
+		display: block;
+		font-family: 'Times New Roman', Times, serif;
+		font-size: var(--ll-size);
+		font-weight: 400;
+		line-height: 0.78;
+		color: #090909;
+	}
+
+	.ll-inner {
+		position: absolute;
+		left: calc(var(--ll-size) * 0.24);
+		bottom: calc(var(--ll-size) * 0.182);
+		font-family: 'Times New Roman', Times, serif;
+		font-size: calc(var(--ll-size) * 0.5);
+		font-weight: 400;
+		line-height: 0.78;
+		color: #090909;
+	}
+</style>

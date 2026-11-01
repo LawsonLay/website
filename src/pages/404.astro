@@ -1,8 +1,37 @@
 ---
-import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="404 — Not Found | Lawson Lay" description="404 Error — this page was not found">
+	<main class="wrapper">
+		<section class="folio-sheet not-found-sheet">
+			<span class="folio-kicker">Folio 404 &mdash; Uncatalogued Volume</span>
+			<h1>Page Not Found</h1>
+			<p class="folio-lead">
+				The shelf coordinate you requested does not correspond to an extant folio in this archive.
+			</p>
+			<div class="not-found-actions">
+				<a class="archive-btn" href="/">&larr; Return to Entrance</a>
+				<a class="archive-btn archive-btn-subtle" href="/projects">Browse Projects</a>
+			</div>
+		</section>
+	</main>
 </BaseLayout>
+
+<style>
+	.not-found-sheet {
+		max-width: 38rem;
+		margin: 3rem auto;
+	}
+
+	.not-found-sheet h1 {
+		margin-bottom: 0.75rem;
+	}
+
+	.not-found-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+		margin-top: 1.75rem;
+	}
+</style>

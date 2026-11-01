@@ -1,7 +1,9 @@
 ---
 title: Ball to the Wall
 publishDate: 2025-05-01 00:00:00
-img: /assets/bttw.png
+img: /assets/bttw.webp
+img_width: 1400
+img_height: 735
 img_alt: A screenshot of the game, Ball to the Wall, with the character and the ball crouching next to the logo.
 description: |
   A game made in Unity 6 using their new Data-Oriented Technology Stack and ECS.

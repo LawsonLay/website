@@ -1,7 +1,9 @@
 ---
 title: TrackList
 publishDate: 2024-12-01 00:00:00
-img: /assets/tracklist.png
+img: /assets/tracklist.webp
+img_width: 1135
+img_height: 849
 img_alt: The TrackList posts page showing two posts, rating two different songs.
 description: |
   For our Software Engineering class, we created a social media website focused around rating music and connecting people with similar tastes.

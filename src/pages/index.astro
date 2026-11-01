@@ -1,227 +1,151 @@
 ---
-import { getCollection } from 'astro:content';
-// Component Imports
-import CallToAction from '../components/CallToAction.astro';
-// Page section components
-import ContactCTA from '../components/ContactCTA.astro';
-import Grid from '../components/Grid.astro';
-import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
-import Skills from '../components/Skills.astro';
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-// Content Fetching: List four most recent work projects
-const projects = (await getCollection('projects'))
-	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-	.slice(0, 4);
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 ---
 
-<BaseLayout>
-	<div class="stack gap-20 lg:gap-48">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="hero">
-				<Hero
-					title="Hello, my name is Lawson Lay"
-					tagline="I am a Software Developer who is currently based in Dallas, Texas."
-					align="start"
-				>
-					<div class="roles">
-						<Pill href="https://github.com/LawsonLay"><Icon icon="github-logo" size="1.33em" /> Github</Pill>
-						<Pill href="https://www.linkedin.com/in/lawsonlay/"><Icon icon="linkedin-logo" size="1.33em" /> LinkedIn</Pill>
-						<Pill href="/resume/"><Icon icon="list" size="1.33em" /> Resume</Pill>
-					</div>
-				</Hero>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style is:global>
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+				background-color: #ffffff !important;
+				color: #0b0b0b;
+				font-family: 'Times New Roman', Times, serif !important;
+				-webkit-text-size-adjust: 100%;
+				-webkit-font-smoothing: antialiased;
+				overscroll-behavior: none;
+			}
+		</style>
+	</head>
 
-				<img
-					alt="A picture of Lawson Lay"
-					width="480"
-					height="620"
-					src="/assets/portrait.jpeg"
-				/>
-			</header>
+	<body>
+		<main class="library-stage" oncopy="return false">
+			<canvas id="gol-canvas" class="stage-canvas gol-layer" aria-hidden="true"></canvas>
+			<canvas id="text-canvas" class="stage-canvas text-layer" aria-hidden="true"></canvas>
 
-			<Skills />
-		</div>
+			<div id="ll-logo" class="ll-logo" role="img" aria-label="LL">
+				<span class="ll-glyphs">
+					<span class="ll-outer" aria-hidden="true">L</span>
+					<span class="ll-inner" aria-hidden="true">L</span>
+				</span>
+			</div>
 
-		<main class="wrapper stack gap-20 lg:gap-48">
-			<section class="section with-background with-cta">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Featured Projects</h3>
-				</header>
-
-				<div class="gallery">
-					<Grid variant="offset">
-						{
-							projects.map((project) => (
-								<li>
-									<PortfolioPreview project={project} />
-								</li>
-							))
-						}
-					</Grid>
-				</div>
-
-				<div class="cta">
-					<CallToAction href="/projects/">
-						View All
-						<Icon icon="arrow-right" size="1.2em" />
-					</CallToAction>
-				</div>
-			</section>
-
+			<nav id="secret-nav" class="secret-nav" aria-label="Site sections">
+				<a data-link-id="about" href="/about">ABOUT ME</a>
+				<a data-link-id="projects" href="/projects">PROJECTS</a>
+				<a data-link-id="resume" href="/resume">RESUME</a>
+				<a data-link-id="other" href="/other">OTHER</a>
+			</nav>
 		</main>
 
-		<ContactCTA />
-	</div>
-</BaseLayout>
+		<script>
+			import { initSecretLibrary } from '../scripts/secretLibrary';
+			initSecretLibrary();
+		</script>
 
-<style>
-	.hero {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 2rem;
-	}
+		<style>
+			.library-stage {
+				position: fixed;
+				inset: 0;
+				width: 100vw;
+				height: 100dvh;
+				overflow: hidden;
+				background-color: #ffffff;
+				user-select: none;
+				-webkit-user-select: none;
+				touch-action: none;
+				font-family: 'Times New Roman', Times, serif;
+			}
 
-	.roles {
-		display: none;
-	}
+			.stage-canvas {
+				position: absolute;
+				inset: 0;
+				display: block;
+				pointer-events: none;
+			}
 
-	.hero img {
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		object-position: top;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
+			.gol-layer {
+				z-index: 1;
+			}
 
-	@media (min-width: 50em) {
-		.hero {
-			display: grid;
-			grid-template-columns: 6fr 4fr;
-			padding-inline: 2.5rem;
-			gap: 3.75rem;
-		}
+			.text-layer {
+				z-index: 2;
+			}
 
-		.roles {
-			margin-top: 0.5rem;
-			display: flex;
-			gap: 0.5rem;
-		}
+			.ll-logo {
+				--ll-size: clamp(104px, 12.5vw, 156px);
+				position: absolute;
+				top: 47%;
+				left: 50%;
+				transform: translate(-50%, -50%);
+				z-index: 3;
+				pointer-events: none;
+				user-select: none;
+				-webkit-user-select: none;
+				padding: 6px 10px;
+				font-family: 'Times New Roman', Times, serif;
+				color: #0b0b0b;
+			}
 
-		.hero img {
-			aspect-ratio: 3 / 4;
-			border-radius: 4.5rem;
-			object-fit: cover;
-		}
-	}
+			.ll-glyphs {
+				position: relative;
+				display: inline-block;
+				font-family: 'Times New Roman', Times, serif;
+				line-height: 0.78;
+				filter:
+					drop-shadow(0 0 2px #ffffff)
+					drop-shadow(0 0 3px rgba(255, 255, 255, 0.95));
+			}
 
-	/* ====================================================== */
+			.ll-outer {
+				display: block;
+				font-family: 'Times New Roman', Times, serif;
+				font-size: var(--ll-size);
+				font-weight: 400;
+				line-height: 0.78;
+				color: #090909;
+			}
 
-	.section {
-		display: grid;
-		gap: 2rem;
-	}
+			.ll-inner {
+				position: absolute;
+				left: calc(var(--ll-size) * 0.24);
+				bottom: calc(var(--ll-size) * 0.182);
+				font-family: 'Times New Roman', Times, serif;
+				font-size: calc(var(--ll-size) * 0.5);
+				font-weight: 400;
+				line-height: 0.78;
+				color: #090909;
+			}
 
-	.with-background {
-		position: relative;
-	}
+			.secret-nav {
+				position: absolute;
+				inset: 0;
+				z-index: 4;
+				pointer-events: none;
+			}
 
-	.with-background::before {
-		--hero-bg: var(--bg-image-subtle-2);
+			.secret-nav a {
+				position: absolute;
+				display: block;
+				color: transparent;
+				background: transparent;
+				text-decoration: none;
+				pointer-events: auto;
+				cursor: pointer;
+				border-radius: 2px;
+			}
 
-		content: '';
-		position: absolute;
-		pointer-events: none;
-		left: 50%;
-		width: 100vw;
-		aspect-ratio: calc(2.25 / var(--bg-scale));
-		top: 0;
-		transform: translateY(-75%) translateX(-50%);
-		background:
-			url('/assets/backgrounds/noise.png') top center/220px repeat,
-			var(--hero-bg) center center / var(--bg-gradient-size) no-repeat,
-			var(--gray-999);
-		background-blend-mode: overlay, normal, normal, normal;
-		mix-blend-mode: var(--bg-blend-mode);
-		z-index: -1;
-	}
-
-	.with-background.bg-variant::before {
-		--hero-bg: var(--bg-image-subtle-1);
-	}
-
-	.section-header {
-		justify-self: center;
-		text-align: center;
-		max-width: 50ch;
-		font-size: var(--text-md);
-		color: var(--gray-300);
-	}
-
-	.section-header h3 {
-		font-size: var(--text-2xl);
-	}
-
-	@media (min-width: 50em) {
-		.section {
-			grid-template-columns: repeat(4, 1fr);
-			grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
-			gap: 5rem;
-		}
-
-		.section.with-cta {
-			grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
-		}
-
-		.section-header {
-			grid-area: header;
-			font-size: var(--text-lg);
-		}
-
-		.section-header h3 {
-			font-size: var(--text-4xl);
-		}
-
-		.with-cta .section-header {
-			justify-self: flex-start;
-			text-align: left;
-		}
-
-		.gallery {
-			grid-area: gallery;
-		}
-
-		.cta {
-			grid-area: cta;
-		}
-	}
-
-	/* ====================================================== */
-
-	.mention-card {
-		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border: 1px solid var(--gray-800);
-		border-radius: 1.5rem;
-		color: var(--gray-300);
-		background: var(--gradient-subtle);
-		box-shadow: var(--shadow-sm);
-	}
-
-	@media (min-width: 50em) {
-		.mention-card {
-			border-radius: 1.5rem;
-			height: 9.5rem;
-		}
-	}
-</style>
+			.secret-nav a:focus-visible {
+				outline: 1px solid #0b0b0b;
+				outline-offset: 3px;
+			}
+		</style>
+	</body>
+</html>

@@ -9,7 +9,14 @@ import cloudflare from "@astrojs/cloudflare";
 export default defineConfig({
   site: "https://example.com",
   integrations: [mdx(), sitemap()],
+  session: {
+    driver: "memory",
+  },
+  build: {
+    inlineStylesheets: "always",
+  },
   adapter: cloudflare({
+    imageService: "passthrough",
     platformProxy: {
       enabled: true,
     },

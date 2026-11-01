@@ -1,7 +1,9 @@
 ---
 title: NeRF or Nothing
 publishDate: 2023-06-01 00:00:00
-img: /assets/poster2.png
+img: /assets/poster2.webp
+img_width: 1520
+img_height: 912
 img_alt: The poster for the NeRF or Nothing ACM Research project, focusing on Neural Radiance Fields.
 description: |
   We explored the current state of Neural Radiance Fields (NeRFs) and their many different variants.
