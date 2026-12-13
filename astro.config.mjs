@@ -22,4 +22,22 @@ export default defineConfig({
       enabled: true,
     },
   }),
+  vite: {
+    plugins: [
+      {
+        name: "cloudflare-react-dom-server-edge",
+        config(_, { command }) {
+          if (command === "build") {
+            return {
+              resolve: {
+                alias: {
+                  "react-dom/server": "react-dom/server.edge",
+                },
+              },
+            };
+          }
+        },
+      },
+    ],
+  },
 });
