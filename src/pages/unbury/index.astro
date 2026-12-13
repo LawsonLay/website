@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UnburyApp } from '../../unbury/UnburyApp';
+import '../../styles/unbury.css';
+---
+
+<BaseLayout
+	title="Unbury — Debt Payoff Calculator | Lawson Lay"
+	description="Client-side debt payoff calculator supporting Avalanche and Snowball schedules, target debt-free date solving, progress tracking, and JSON/CSV export."
+>
+	<main class="unbury-wrapper stack gap-6">
+		<UnburyApp client:only="react" />
+
+		<footer class="folio-sheet unbury-credit-sheet" aria-labelledby="unbury-credit-heading">
+			<div class="unbury-credit-body">
+				<span class="folio-kicker">Attribution &amp; License</span>
+				<h2 id="unbury-credit-heading">Credits &amp; Open-Source Notice</h2>
+				<p>
+					Adapted from the open-source <strong>unbury.me</strong> debt payoff calculator originally created by <strong>Jordan Santell</strong> (Copyright &copy; 2011) and preserved in the <a href="https://github.com/duaneking/unburyme" target="_blank" rel="noopener noreferrer"><code>duaneking/unburyme</code></a> repository maintained by <strong>Duane King</strong>. Modernized for client-side use under the terms of the <strong>MIT License</strong>.
+				</p>
+
+				<details class="unbury-license-details">
+					<summary>View Full MIT License</summary>
+					<pre class="unbury-license-pre">MIT License
+
+Original unbury.me Copyright (c) 2011 Jordan Santell
+Open-source repository maintained at https://github.com/duaneking/unburyme (Duane King)
+Modernized Web Adaptation Copyright (c) 2026 Lawson Lay
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+				</details>
+			</div>
+		</footer>
+	</main>
+</BaseLayout>
