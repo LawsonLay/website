@@ -40,6 +40,28 @@ describe('JSON backup & CSV export/import', () => {
     expect(bad.ok).toBe(false);
   });
 
+  it('handles UTF-8 BOM, string-formatted numbers, and ISO startDate in JSON backups', () => {
+    const legacy = `\uFEFF${JSON.stringify({
+      strategy: 'snowball',
+      monthly_payment: '$900.50',
+      startDate: '2026-02',
+      loans: [
+        { name: 'Auto', principal: '$12,500.00', min_payment: '$250', apr: '5.9%' },
+      ],
+    })}`;
+    const parsed = parseBackupJson(legacy);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.state.paymentType).toBe('snowball');
+      expect(parsed.state.monthlyPayment).toBe(900.5);
+      expect(parsed.state.startDate).toEqual({ year: 2026, month: 1 });
+      expect(parsed.state.loans).toHaveLength(1);
+      expect(parsed.state.loans[0].balance).toBe(12500);
+      expect(parsed.state.loans[0].minPayment).toBe(250);
+      expect(parsed.state.loans[0].interest).toBe(5.9);
+    }
+  });
+
   it('round-trips loans through CSV including quoted commas and currency symbols', () => {
     const csv = exportLoansToCsv(sampleLoans);
     const { loans, errors } = importLoansFromCsv(csv);

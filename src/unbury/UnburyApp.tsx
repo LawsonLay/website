@@ -27,7 +27,6 @@ import {
 } from './format';
 import {
   exportTextFile,
-  importTextFile,
   loadSavedState,
   persistState,
 } from './storage';
@@ -74,6 +73,8 @@ export function UnburyApp() {
   const [toast, setToast] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
   const backupMenuRef = useRef<HTMLDivElement>(null);
+  const jsonFileInputRef = useRef<HTMLInputElement>(null);
+  const csvFileInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<number | null>(null);
 
   const showToast = (kind: 'ok' | 'err', text: string) => {
@@ -247,12 +248,21 @@ export function UnburyApp() {
     }
   };
 
-  const handleImportJson = async () => {
+  const handleImportJsonClick = () => {
     setBackupMenuOpen(false);
+    const input = jsonFileInputRef.current;
+    if (!input) return;
+    input.value = '';
+    input.click();
+  };
+
+  const handleJsonFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
     try {
-      const file = await importTextFile({ extensions: ['json'] });
-      if (!file) return;
-      const res = parseBackupJson(file.contents);
+      const contents = await file.text();
+      const res = parseBackupJson(contents);
       if (!res.ok) {
         showToast('err', res.error);
         return;
@@ -262,6 +272,7 @@ export function UnburyApp() {
       setMonthlyPayment(res.state.monthlyPayment);
       setPaymentDraft(res.state.monthlyPayment.toFixed(2));
       setStartDate(res.state.startDate);
+      persistState(res.state);
       showToast('ok', `Restored ${res.state.loans.length} loans from JSON backup.`);
     } catch (err) {
       showToast(
@@ -292,12 +303,21 @@ export function UnburyApp() {
     }
   };
 
-  const handleImportLoansCsv = async () => {
+  const handleImportLoansCsvClick = () => {
     setBackupMenuOpen(false);
+    const input = csvFileInputRef.current;
+    if (!input) return;
+    input.value = '';
+    input.click();
+  };
+
+  const handleCsvFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
     try {
-      const file = await importTextFile({ extensions: ['csv', 'txt'] });
-      if (!file) return;
-      const { loans: imported, errors } = importLoansFromCsv(file.contents);
+      const contents = await file.text();
+      const { loans: imported, errors } = importLoansFromCsv(contents);
       if (imported.length === 0) {
         showToast('err', errors[0] ?? 'No valid loans found in CSV.');
         return;
@@ -430,7 +450,7 @@ export function UnburyApp() {
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={handleImportJson}
+                  onClick={handleImportJsonClick}
                   className="unbury-dropdown-item"
                 >
                   Restore Backup (JSON)
@@ -439,7 +459,7 @@ export function UnburyApp() {
                 <button
                   type="button"
                   role="menuitem"
-                  onClick={handleImportLoansCsv}
+                  onClick={handleImportLoansCsvClick}
                   className="unbury-dropdown-item"
                 >
                   Import Loans (CSV)
@@ -1052,6 +1072,26 @@ export function UnburyApp() {
           setPaymentDraft(nextPayment.toFixed(2));
           showToast('ok', `Monthly payment set to ${formatDollars(nextPayment)}/mo.`);
         }}
+      />
+
+      {/* Persistent hidden file inputs (mounted in DOM for Safari/WebKit reliability) */}
+      <input
+        ref={jsonFileInputRef}
+        type="file"
+        accept=".json,application/json"
+        aria-label="Restore JSON backup file"
+        onChange={handleJsonFileChange}
+        className="sr-only"
+        tabIndex={-1}
+      />
+      <input
+        ref={csvFileInputRef}
+        type="file"
+        accept=".csv,.txt,text/csv"
+        aria-label="Import loans CSV file"
+        onChange={handleCsvFileChange}
+        className="sr-only"
+        tabIndex={-1}
       />
 
       {/* Toast Notification */}

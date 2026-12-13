@@ -91,29 +91,10 @@ export function exportTextFile(options: {
   const a = document.createElement('a');
   a.href = url;
   a.download = options.defaultName;
+  a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
-}
-
-export function importTextFile(options: {
-  extensions: string[];
-}): Promise<{ name: string; contents: string } | null> {
-  return new Promise((resolve) => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = options.extensions.map((e) => `.${e}`).join(',');
-    input.onchange = async () => {
-      const file = input.files?.[0];
-      if (!file) {
-        resolve(null);
-        return;
-      }
-      const contents = await file.text();
-      resolve({ name: file.name, contents });
-    };
-    input.click();
-  });
 }

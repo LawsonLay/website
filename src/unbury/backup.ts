@@ -182,11 +182,22 @@ export function exportBackupJson(state: SavedAppState): string {
   return JSON.stringify(state, null, 2);
 }
 
+function coerceNumber(value: unknown): number | null {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : null;
+  }
+  if (typeof value === 'string') {
+    return parseNumericInput(value);
+  }
+  return null;
+}
+
 export function parseBackupJson(
   jsonText: string
 ): { ok: true; state: SavedAppState } | { ok: false; error: string } {
   try {
-    const parsed = JSON.parse(jsonText);
+    const cleaned = jsonText.replace(/^\uFEFF/, '').trim();
+    const parsed = JSON.parse(cleaned);
     if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.loans)) {
       return { ok: false, error: 'File is not a valid Unbury JSON backup.' };
     }
@@ -194,15 +205,18 @@ export function parseBackupJson(
     const loans: ParsedLoan[] = [];
     for (let i = 0; i < parsed.loans.length; i++) {
       const raw = parsed.loans[i];
-      const balance = Number(raw?.balance);
-      const minPayment = Number(raw?.minPayment);
-      const interest = Number(raw?.interest ?? raw?.apr);
+      if (!raw || typeof raw !== 'object') continue;
+      const balance = coerceNumber(raw.balance ?? raw.principal ?? raw.principle);
+      const minPayment = coerceNumber(
+        raw.minPayment ?? raw.min_payment ?? raw.minimumPayment
+      );
+      const interest = coerceNumber(raw.interest ?? raw.apr ?? raw.interestRate);
       if (
-        !Number.isFinite(balance) ||
+        balance === null ||
         balance <= 0 ||
-        !Number.isFinite(minPayment) ||
+        minPayment === null ||
         minPayment < 0 ||
-        !Number.isFinite(interest) ||
+        interest === null ||
         interest < 0 ||
         interest >= 100
       ) {
@@ -220,25 +234,44 @@ export function parseBackupJson(
       });
     }
 
-    const startDate =
+    if (parsed.loans.length > 0 && loans.length === 0) {
+      return {
+        ok: false,
+        error: 'Backup file contained no valid loan entries.',
+      };
+    }
+
+    let startDate = getCurrentYearMonth();
+    if (
       parsed.startDate &&
+      typeof parsed.startDate === 'object' &&
       typeof parsed.startDate.year === 'number' &&
       typeof parsed.startDate.month === 'number' &&
       parsed.startDate.month >= 0 &&
       parsed.startDate.month <= 11
-        ? { year: parsed.startDate.year, month: parsed.startDate.month }
-        : getCurrentYearMonth();
+    ) {
+      startDate = { year: parsed.startDate.year, month: parsed.startDate.month };
+    } else if (typeof parsed.startDate === 'string') {
+      const match = /^(\d{4})-(\d{1,2})/.exec(parsed.startDate.trim());
+      if (match) {
+        const y = Number(match[1]);
+        const m = Number(match[2]) - 1;
+        if (Number.isFinite(y) && m >= 0 && m <= 11) {
+          startDate = { year: y, month: m };
+        }
+      }
+    }
 
-    const monthlyPayment =
-      typeof parsed.monthlyPayment === 'number' && Number.isFinite(parsed.monthlyPayment)
-        ? Math.max(0, parsed.monthlyPayment)
-        : 0;
+    const rawPayment = coerceNumber(parsed.monthlyPayment ?? parsed.monthly_payment);
+    const monthlyPayment = rawPayment !== null ? Math.max(0, rawPayment) : 0;
+
+    const rawType = parsed.paymentType ?? parsed.strategy;
 
     return {
       ok: true,
       state: {
         version: 3,
-        paymentType: parsed.paymentType === 'snowball' ? 'snowball' : 'avalanche',
+        paymentType: rawType === 'snowball' ? 'snowball' : 'avalanche',
         monthlyPayment,
         startDate,
         loans,
